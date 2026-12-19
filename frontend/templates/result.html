@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<h2>Result for {{ row.city }} on {{ row.reading_date }}</h2>
+<div class="alert alert-success">Saved in the database (readings table, and aqi_daily_records which now has {{ total }} rows). It is now on your dashboard.</div>
+
+<div class="banner">
+  {% set scene_aqi = result.aqi %}{% include '_scene.html' %}
+  <div class="banner-text"><b style="color:{{ result.colour }}">{{ result.aqi }}</b> {{ result.category }}</div>
+</div>
+<div class="card result-box mb-4" style="border-color:{{ result.colour }}"><div class="card-body">
+  <div class="text-muted">Air Quality Index</div>
+  <div class="big" style="color:{{ result.colour }}">{{ result.aqi }} &nbsp;{{ result.category }}</div>
+  <p class="mt-2 mb-1"><b>Main pollutant:</b> {{ result.main }} (the highest sub-index decides the AQI)</p>
+  <p class="mb-0"><b>What to do:</b> {{ result.advice }}</p>
+</div></div>
+
+<div class="card mb-4"><div class="card-body">
+  <h5>Each pollutant</h5>
+  <div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>Pollutant</th><th>You entered</th><th>Sub-index</th><th>Category</th></tr></thead>
+    <tbody>
+    {% for r in result.rows %}
+      <tr><td>{{ r.pollutant }}</td><td>{{ r.value }} {{ r.unit }}</td><td><b>{{ r.index }}</b></td><td><span class="dot" style="background:{{ r.colour }}"></span>{{ r.category }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</div></div>
+
+<div class="card mb-4"><div class="card-body">
+  <h5>How it was calculated</h5>
+  <p>Sub-index = (I<sub>high</sub> − I<sub>low</sub>) ÷ (B<sub>high</sub> − B<sub>low</sub>) × (value − B<sub>low</sub>) + I<sub>low</sub></p>
+  {% for r in result.rows %}
+    <p class="mb-1"><b>{{ r.pollutant }}:</b> ({{ r.i_high }} − {{ r.i_low }}) ÷ ({{ r.b_high }} − {{ r.b_low }}) × ({{ r.used }} − {{ r.b_low }}) + {{ r.i_low }} = <b>{{ r.index }}</b></p>
+  {% endfor %}
+  <p class="mt-2 mb-0"><b>AQI = the largest sub-index = {{ result.aqi }}</b></p>
+</div></div>
+
+<a class="btn btn-success" href="{{ url_for('add') }}">Add another reading</a>
+<a class="btn btn-outline-success" href="{{ url_for('dashboard') }}">Go to dashboard</a>
+{% endblock %}

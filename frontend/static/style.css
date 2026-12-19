@@ -1,0 +1,48 @@
+body { background: #eef5f6; color: #10252d; }
+.navbar { background: #0b4f6c; }
+.navbar-brand { font-weight: 700; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; }
+.big { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+.card { border: 0; border-radius: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.result-box { border-left: 12px solid; }
+
+/* ---- the illustrated town (templates/_scene.html) ---- */
+.scene { display: block; width: 100%; height: 100%; }
+.sc-sky { fill: var(--sky); }
+.sc-sun { fill: #ffc94a; }
+.sc-cloud { fill: #fff; opacity: .9; }
+.sc-hill { fill: #6fae8f; }
+.sc-city { fill: #2b6276; }
+.sc-windows { fill: #fbe9a6; }
+.sc-factory { fill: #163f4d; }
+.sc-ground { fill: #4d9a68; }
+.sc-road { fill: #33474f; }
+.sc-tree rect { fill: #70492f; }
+.sc-tree circle { fill: #1f7a53; }
+.sc-haze { fill: #8a6440; opacity: var(--haze); pointer-events: none; }
+.sc-smoke { opacity: var(--smoke); }
+.sc-smoke circle { fill: #6d6f73; transform-box: fill-box; transform-origin: center; animation: puff 7s linear infinite; }
+.sc-car { fill: #e85d3f; animation: drive 14s linear infinite; }
+.sc-car circle { fill: #16262c; }
+@keyframes puff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .9; }
+                  100% { transform: translate(-120px, -150px) scale(2.3); opacity: 0; } }
+@keyframes drive { from { transform: translateX(-120px); } to { transform: translateX(820px); } }
+@media (prefers-reduced-motion: reduce) { .sc-smoke circle, .sc-car { animation: none; } .sc-car { transform: translateX(150px); } }
+
+/* scene as a picture with text on top */
+.stage, .banner { position: relative; overflow: hidden; border-radius: 20px; }
+.stage { height: 460px; }
+.banner { height: 330px; margin-bottom: 1.5rem; }
+.stage .scene, .banner .scene { position: absolute; inset: 0; }
+.stage-text { position: absolute; top: 8%; left: 4%; max-width: 440px; background: #ffffffea; border-radius: 16px; padding: 1.25rem 1.5rem; }
+.stage-text h1 { font-size: 1.9rem; }
+.stage-dial { position: absolute; right: 3%; bottom: 5%; width: min(320px, 92%); background: #08313f; color: #fff; border-radius: 14px; padding: .7rem 1rem; }
+.stage-dial output { font-weight: 700; color: #ffc94a; }
+.banner-text { position: absolute; left: 3%; top: 12%; background: #ffffffea; border-radius: 14px; padding: .8rem 1.2rem; max-width: 80%; }
+.banner-text b { font-size: 2rem; }
+.auth-art { position: relative; min-height: 420px; border-radius: 20px; overflow: hidden; }
+.auth-art .scene { position: absolute; inset: 0; }
+.auth-art p { position: absolute; left: 1rem; right: 1rem; top: 1rem; margin: 0; background: #ffffffea; border-radius: 12px; padding: .7rem 1rem; font-weight: 600; }
+.sources img { width: 100%; border-radius: 12px 12px 0 0; }
+@media (max-width: 768px) { .stage-text { left: 3%; right: 3%; top: 3%; padding: .8rem 1rem; } .stage-text p { display: none; } .stage-text h1 { font-size: 1.4rem; } }

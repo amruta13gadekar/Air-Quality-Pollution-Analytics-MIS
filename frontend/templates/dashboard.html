@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+{# The sky follows your latest reading, or the average AQI of all records if you have none yet #}
+{% set scene_aqi = mine[0].aqi if mine else (average|int if average is not none else 60) %}
+<div class="banner">
+  {% include '_scene.html' %}
+  <div class="banner-text">
+    {% if mine %}Your latest reading: <b>{{ mine[0].aqi }}</b> {{ mine[0].category }} in {{ mine[0].city }}
+    {% else %}No readings from you yet. The sky shows the average of all records: <b>{{ average if average is not none else '–' }}</b>{% endif %}
+  </div>
+</div>
+{% if problems %}
+<div class="alert alert-warning">Some data could not be read: {{ problems|join(' | ') }}. Run <code>python check_database.py</code> to see why.</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-muted">Your latest AQI</div>
+    {% if mine %}<div class="big" style="color:{{ mine[0].colour }}">{{ mine[0].aqi }}</div><div>{{ mine[0].category }} in {{ mine[0].city }}</div>
+    {% else %}<div class="big">–</div><div><a href="{{ url_for('add') }}">Add a reading</a></div>{% endif %}
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-muted">Average AQI of all records</div>
+    <div class="big">{{ average if average is not none else '–' }}</div><div>from the daily table</div>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-muted">Records in the database</div>
+    <div class="big">{{ counts.aqi_daily_records }}</div>
+    <div>daily, plus {{ counts.air_quality_records }} pollutant and {{ counts.aqi_hourly_records }} hourly</div>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-muted">Readings you added</div>
+    <div class="big">{{ my_total }}</div><div><a href="{{ url_for('add') }}">Add a reading</a></div>
+  </div></div></div>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+  <h5>Your recent readings</h5>
+  <div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>Date</th><th>City</th><th>AQI</th><th>Category</th><th>Main pollutant</th><th></th></tr></thead>
+    <tbody>
+    {% for r in mine %}
+      <tr><td>{{ r.reading_date }}</td><td>{{ r.city }}</td><td><b>{{ r.aqi }}</b></td>
+          <td><span class="dot" style="background:{{ r.colour }}"></span>{{ r.category }}</td>
+          <td>{{ r.main_pollutant }}</td><td><a href="{{ url_for('result', reading_id=r.id) }}">View</a></td></tr>
+    {% else %}
+      <tr><td colspan="6" class="text-center text-muted">No readings yet. <a href="{{ url_for('add') }}">Add your first reading.</a></td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</div></div>
+
+<div class="card"><div class="card-body">
+  <h5>5 most polluted cities</h5>
+  <p class="text-muted">Average AQI of each city in the daily table.</p>
+  <div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>City</th><th>Average AQI</th><th>Category</th><th>Records</th></tr></thead>
+    <tbody>
+    {% for c in worst_cities %}
+      <tr><td>{{ c.city }}</td><td><b>{{ c.average }}</b></td><td><span class="dot" style="background:{{ c.colour }}"></span>{{ c.category }}</td><td>{{ c.records }}</td></tr>
+    {% else %}
+      <tr><td colspan="4" class="text-center text-muted">No city data found.</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</div></div>
+{% endblock %}

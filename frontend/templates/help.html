@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<h2>Help</h2>
+<div class="card mb-4"><div class="card-body">
+  <h5>How to use</h5>
+  <ol class="mb-0">
+    <li>Register and log in.</li>
+    <li>Open <b>Add reading</b>, type the city, date and at least 3 pollutant values, and press Calculate and save.</li>
+    <li>Read the result, then open the <b>Dashboard</b> to see it with the other records.</li>
+  </ol>
+</div></div>
+<div class="card mb-4"><div class="card-body">
+  <h5>What the AQI means</h5>
+  <table class="table mb-0"><thead><tr><th>AQI</th><th>Category</th></tr></thead><tbody>
+  {% for highest, name, colour in categories %}
+    <tr><td>up to {{ highest }}</td><td><span class="dot" style="background:{{ colour }}"></span>{{ name }}</td></tr>
+  {% endfor %}
+  </tbody></table>
+</div></div>
+<div class="card mb-4"><div class="card-body">
+  <h5>Example of the calculation</h5>
+  <p class="mb-1">PM2.5 = 45 falls in the band 31 to 60, which is index 51 to 100.</p>
+  <p class="mb-1">Sub-index = (100 − 51) ÷ (60 − 31) × (45 − 31) + 51 = 74.66, rounded to 75.</p>
+  <p class="mb-0">AQI is the largest sub-index among all the pollutants entered.</p>
+</div></div>
+<div class="card"><div class="card-body">
+  <h5>Please note</h5>
+  <p class="mb-0">The AQI is worked out from the values you type, using the CPCB breakpoints. It is not an official CPCB reading. Enter averages for the right period (24 hours, or 8 hours for CO and O3), not a single instant reading.</p>
+</div></div>
+{% endblock %}

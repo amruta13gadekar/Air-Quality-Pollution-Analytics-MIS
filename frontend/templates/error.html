@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger"><h4>Database problem</h4><p>{{ message }}</p>
+<p class="mb-0">Check that MySQL is running and the password in the .env file is right. If the tables are missing, run <code>python setup_database.py</code>.</p></div>
+{% endblock %}

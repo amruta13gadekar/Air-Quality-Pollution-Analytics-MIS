@@ -1,0 +1,17 @@
+{# Illustrated town. Set scene_aqi before including this file; the sky and smoke follow that AQI. #}
+{% set look = sky(scene_aqi|default(60)) %}
+<svg class="scene" style="--sky:{{ look.colour }};--haze:{{ look.haze }};--smoke:{{ look.smoke }}" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Town with a factory, trees and a car. The sky and smoke change with the air quality">
+  <rect width="800" height="420" class="sc-sky"/>
+  <circle cx="660" cy="90" r="42" class="sc-sun"/>
+  <g class="sc-cloud"><path d="M60 100a26 26 0 0 1 44-18a34 34 0 0 1 62 8a22 22 0 0 1 4 44H68a18 18 0 0 1-8-34z"/><path d="M420 62a20 20 0 0 1 34-12a27 27 0 0 1 48 6a17 17 0 0 1 2 34h-78a15 15 0 0 1-6-28z"/></g>
+  <path class="sc-hill" d="M0 300Q130 220 290 285T560 265T800 280V420H0z"/>
+  <g class="sc-city"><path d="M330 350V230h44v120zM380 350V190h52v160zM438 350V252h40v98zM484 350V214h46v136z"/></g>
+  <g class="sc-windows"><path d="M340 245h9v12h-9zM356 245h9v12h-9zM340 272h9v12h-9zM392 208h10v13h-10zM412 208h10v13h-10zM392 236h10v13h-10zM412 264h10v13h-10zM448 268h8v11h-8zM495 232h9v12h-9zM512 260h9v12h-9z"/></g>
+  <g class="sc-factory"><path d="M560 350V280l45 28v-28l45 28v-28l50 28v42z"/><path d="M712 350V186h26v164zM750 350V222h22v128z"/></g>
+  <g class="sc-smoke">{% for x, y in [(725,180),(761,216)] %}{% for i in range(5) %}<circle cx="{{ x }}" cy="{{ y }}" r="17" style="animation-delay:-{{ i * 1.4 + loop.index0 }}s"/>{% endfor %}{% endfor %}</g>
+  <path class="sc-ground" d="M0 345Q200 325 400 345T800 340V420H0z"/>
+  <path class="sc-road" d="M0 385h800v35H0z"/>
+  <g class="sc-car"><path d="M0 390q4-18 22-20l12-14h38l14 14q18 2 18 20z" /><circle cx="24" cy="392" r="9"/><circle cx="82" cy="392" r="9"/></g>
+  <g class="sc-tree">{% for x, y, s in [(70,330,1.2),(130,345,0.9),(225,328,1.05),(285,344,0.8),(545,342,0.7)] %}<g transform="translate({{ x }} {{ y }}) scale({{ s }})"><rect x="-4" y="0" width="8" height="34"/><circle cy="-14" r="27"/><circle cx="-17" cy="2" r="17"/><circle cx="17" cy="2" r="17"/></g>{% endfor %}</g>
+  <rect width="800" height="420" class="sc-haze"/>
+</svg>

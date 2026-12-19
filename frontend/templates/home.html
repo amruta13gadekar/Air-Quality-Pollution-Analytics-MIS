@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="stage">
+  {% set scene_aqi = 60 %}{% include '_scene.html' %}
+  <div class="stage-text">
+    <h1>Air Quality Pollution Analytics MIS</h1>
+    <p>Add an air quality reading and see its AQI, category and advice. See all records on one dashboard.</p>
+    {% if g.user %}<a class="btn btn-success" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}<a class="btn btn-success" href="{{ url_for('register') }}">Register</a> <a class="btn btn-light" href="{{ url_for('login') }}">Login</a>{% endif %}
+  </div>
+  <div class="stage-dial">
+    <label for="aqi">Drag to see how the sky changes with the AQI</label>
+    <input type="range" class="form-range" id="aqi" min="0" max="500" value="60">
+    <output id="aqiText"></output>
+  </div>
+</section>
+
+<h3 class="mt-5">Where air pollution comes from</h3>
+<div class="row g-3 sources">
+  {% for image, title, text in [('factory', 'Industry', 'Chimneys release particles and sulphur and nitrogen gases.'), ('vehicle', 'Vehicles', 'Exhaust adds nitrogen dioxide, carbon monoxide and fine particles.'), ('burning', 'Burning', 'Waste, wood and crop fires produce thick smoke.'), ('dust', 'Dust', 'Construction and open roads raise coarse particles.')] %}
+  <div class="col-6 col-lg-3"><div class="card h-100"><img src="{{ url_for('static', filename='img/' ~ image ~ '.svg') }}" alt=""><div class="card-body"><h5>{{ title }}</h5><p class="mb-0">{{ text }}</p></div></div></div>
+  {% endfor %}
+</div>
+
+<div class="row g-4 align-items-center mt-3">
+  <div class="col-md-6"><img class="img-fluid rounded" src="{{ url_for('static', filename='img/ozone.svg') }}" alt="The ozone layer high up protects us; ozone near the ground is a pollutant"></div>
+  <div class="col-md-6">
+    <h3>The ozone layer and ground-level ozone</h3>
+    <p><b>High up, ozone protects us.</b> The ozone layer absorbs much of the Sun's harmful ultraviolet light.</p>
+    <p class="mb-0"><b>Near the ground, ozone is a pollutant.</b> Sunlight turns vehicle and factory gases into ozone that irritates the lungs. The O3 value in this system is ground-level ozone.</p>
+  </div>
+</div>
+
+<div class="card mt-4"><div class="card-body">
+  <h5>From the source to our lungs</h5>
+  <img class="img-fluid" src="{{ url_for('static', filename='img/journey.svg') }}" alt="Sources, wind and weather, our lungs">
+</div></div>
+
+<script>
+  // Only for the slider on this page: the sky colour for each AQI band (the same colours as aqi.py).
+  const SKIES = [[50, '#8fd3f4', 0, 'Good'], [100, '#a9d6e5', 0.08, 'Satisfactory'], [200, '#cdd3c4', 0.2, 'Moderate'],
+                 [300, '#d9b98a', 0.34, 'Poor'], [400, '#b78a73', 0.46, 'Very Poor'], [500, '#8a6a68', 0.58, 'Severe']];
+  const slider = document.getElementById('aqi'), scene = document.querySelector('.stage .scene');
+  function paint() {
+    const value = Number(slider.value);
+    const [, colour, haze, name] = SKIES.find(band => value <= band[0]);
+    scene.style.setProperty('--sky', colour);
+    scene.style.setProperty('--haze', haze);
+    scene.style.setProperty('--smoke', Math.min(0.95, 0.2 + value / 450));
+    document.getElementById('aqiText').textContent = 'AQI ' + value + ': ' + name;
+  }
+  slider.addEventListener('input', paint);
+  paint();
+</script>
+{% endblock %}

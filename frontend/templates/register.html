@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row g-4 align-items-center">
+  <div class="col-md-5 d-none d-md-block"><div class="auth-art">{% set scene_aqi = 90 %}{% include '_scene.html' %}<p>Cleaner air starts with knowing what is in it.</p></div></div>
+  <div class="col-md-7"><div class="card"><div class="card-body">
+    <h3>Register</h3>
+    <form method="post" enctype="multipart/form-data">
+      <label class="form-label">Full name (letters only)</label>
+      <input class="form-control mb-2" name="name" value="{{ form.name }}" required maxlength="50"
+             pattern="[A-Za-z][A-Za-z .]+" oninput="this.value = this.value.replace(/[^A-Za-z .]/g, '')">
+      <label class="form-label">Email</label>
+      <input class="form-control mb-2" type="email" name="email" value="{{ form.email }}" required>
+      <label class="form-label">Mobile number (10 digits)</label>
+      <input class="form-control mb-2" name="phone" value="{{ form.phone }}" required maxlength="10"
+             pattern="[6-9][0-9]{9}" oninput="this.value = this.value.replace(/\D/g, '')">
+      <label class="form-label">Password (8 or more characters, a letter and a number)</label>
+      <input class="form-control mb-2" type="password" name="password" required minlength="8">
+      <label class="form-label">Confirm password</label>
+      <input class="form-control mb-2" type="password" name="confirm" required>
+      <label class="form-label">Photo (JPG or PNG, optional)</label>
+      <input class="form-control mb-3" type="file" name="photo" accept="image/png,image/jpeg">
+      <button class="btn btn-success w-100">Create account</button>
+    </form>
+    <p class="mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </div></div></div>
+</div>
+{% endblock %}

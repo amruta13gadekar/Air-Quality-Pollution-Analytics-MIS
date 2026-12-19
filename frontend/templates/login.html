@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row g-4 align-items-center">
+  <div class="col-md-6 d-none d-md-block"><div class="auth-art">{% set scene_aqi = 40 %}{% include '_scene.html' %}<p>Cleaner air starts with knowing what is in it.</p></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body">
+    <h3>Login</h3>
+    <form method="post">
+      <label class="form-label">Email</label>
+      <input class="form-control mb-2" type="email" name="email" value="{{ form.email }}" required>
+      <label class="form-label">Password</label>
+      <input class="form-control mb-3" type="password" name="password" required>
+      <button class="btn btn-success w-100">Login</button>
+    </form>
+    <p class="mt-3 mb-0">New here? <a href="{{ url_for('register') }}">Register</a></p>
+  </div></div></div>
+</div>
+{% endblock %}
